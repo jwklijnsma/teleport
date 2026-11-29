@@ -183,7 +183,7 @@ jobs:
   # ----------------------------------------------------------------------------
   helm:
     name: Helm charts
-    runs-on: ubuntu-26.04
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
     steps:
       - name: Check out Teleport source
         uses: actions/checkout@v7
@@ -227,7 +227,7 @@ jobs:
     name: GitHub Release
     needs: [build, helm]
     if: github.event_name == 'push' || inputs.publish == true
-    runs-on: ubuntu-26.04
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v8
